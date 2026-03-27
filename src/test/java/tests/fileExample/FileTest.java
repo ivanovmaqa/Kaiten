@@ -14,7 +14,7 @@ public class FileTest extends BaseTest {
 
     @Test
     public void createNewSpace() {
-        File jsonFile = new File("src\\test\\resources\\jsonFiles\\createBoard.json");
+        File jsonFile = new File("src\\test\\resources\\jsonFiles\\createSpace.json");
         Response response = given()
                 .contentType(ContentType.JSON)
                 .header("Authorization", token)

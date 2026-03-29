@@ -1,18 +1,24 @@
 package tests;
 
+import io.qameta.allure.*;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.io.File;
 import java.util.HashMap;
 
 import static io.restassured.RestAssured.given;
 
+@Epic("E2E тесты для создания пространства, доски, карточки")
 public class CreateSpaceBoardCard extends BaseTest {
 
     private final HashMap<String, String> dataMap = new HashMap<>();
 
+    @Step("Создание пространства")
+    @Description("Пространство с названием Rest-assured")
+    @Severity(SeverityLevel.MINOR)
     @Test(priority = 1)
     public void createNewSpace() {
         Response response = given()
@@ -36,6 +42,9 @@ public class CreateSpaceBoardCard extends BaseTest {
         Assert.assertEquals(response.jsonPath().getString("external_id"), "1");
     }
 
+    @Step("Создание доски")
+    @Description("Доска с названием TestForQA")
+    @Severity(SeverityLevel.CRITICAL)
     @Test(priority = 2)
     public void createBoard() {
         Response response = given()
@@ -87,6 +96,9 @@ public class CreateSpaceBoardCard extends BaseTest {
         Assert.assertEquals(200, response.statusCode());
     }
 
+    @Step("Создание карточки")
+    @Description("Карточка с названием First task")
+    @Severity(SeverityLevel.BLOCKER)
     @Test(priority = 3)
     public void createCard() {
         Response response = given()
@@ -112,6 +124,25 @@ public class CreateSpaceBoardCard extends BaseTest {
                 .extract().response();
         dataMap.put("card_id", response.jsonPath().getString("id"));
         Assert.assertEquals(response.jsonPath().getString("title"), "First task");
+        Assert.assertEquals(200, response.statusCode());
+    }
+
+    @Step("Добавление файла")
+    @Description("Добавления файла с названием fileForAdd")
+    @Severity(SeverityLevel.BLOCKER)
+    @Test(priority = 4)
+    public void attachFileToCard() {
+        File pngFile = new File("src\\test\\resources\\jsonFiles\\fileForAdd.png");
+        Response response = given()
+                .contentType(ContentType.MULTIPART)
+                .header("Authorization", token)
+                .multiPart("file", pngFile)
+                .when()
+                .put(constants.CARDS + "/" + dataMap.get("card_id") + "/files")
+                .then()
+                .log()
+                .all()
+                .extract().response();
         Assert.assertEquals(200, response.statusCode());
     }
 }

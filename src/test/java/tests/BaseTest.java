@@ -1,6 +1,8 @@
 package tests;
 
 import constants.Constants;
+import io.qameta.allure.restassured.AllureRestAssured;
+import io.restassured.RestAssured;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 
@@ -13,7 +15,8 @@ public class BaseTest {
 
     @BeforeTest
     public void setup() {
-        baseURI = "https://ivanovma1986.kaiten.ru/api/latest/";
+        baseURI = "https://ivanovma1986.kaiten.ru/api/latest";
+        RestAssured.filters(new AllureRestAssured());
     }
 
     @AfterTest
@@ -21,3 +24,5 @@ public class BaseTest {
 
     }
 }
+
+// allure serve ./target/allure-results (запуск отчета в алюре)
